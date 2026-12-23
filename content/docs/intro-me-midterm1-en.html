@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro to ME · Midterm 1 · Study pack (EN)</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2430;--mute:#5d6475;--line:#e3e0d8;--acc:#2f6fdd;--acc2:#e07a2e;--ok:#1f9d55;--bad:#d64545;--soft:#eef3fc;--warn:#fff4e5;--tip:#eaf7ef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+header.hero{background:linear-gradient(135deg,#eef3fc,#fdf3ea);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-bottom:18px}
+header.hero h1{margin:.1em 0 .2em;font-size:1.75rem;line-height:1.2}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+nav.toc ol{margin:.3em 0;padding-left:1.3em;columns:2;column-gap:24px}
+nav.toc a{color:var(--acc);text-decoration:none}
+@media(max-width:560px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 10px;margin:0 0 18px}
+h2{margin:.1em 0 .5em;font-size:1.35rem}
+h2 .n{display:inline-block;min-width:2em;color:var(--acc)}
+h3{font-size:1.08rem;margin:1.2em 0 .4em}
+.f{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;overflow-x:auto;white-space:nowrap}
+.f small{font-family:system-ui,sans-serif;color:var(--mute);font-size:.82rem;margin-left:10px;white-space:normal}
+.say{color:var(--mute);font-size:.93rem;margin:-4px 0 10px}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.trap{background:#fdecec;border-left:4px solid var(--bad)}
+.tip{background:var(--tip);border-left:4px solid var(--ok)}
+.life{background:var(--warn);border-left:4px solid var(--acc2)}
+.box b:first-child{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fcfcfa}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--acc)}
+details[open] summary::before{content:"▾ "}
+details>div{padding:0 14px 12px}
+.prob{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:#fff}
+.prob h4{margin:0 0 6px;font-size:1.02rem}
+.pts{float:right;color:var(--mute);font-size:.85rem}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.ans label{font-size:.85rem;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.ans input{font:inherit;font-size:1rem;padding:7px 9px;border:1px solid #cfcbc1;border-radius:8px;width:100%}
+.ans input.good{border-color:var(--ok);background:#effaf3}
+.ans input.wrong{border-color:var(--bad);background:#fdf0f0}
+button{font:inherit;border:0;border-radius:10px;padding:8px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#eceae4;color:var(--ink)}
+.res{font-size:.9rem;margin-left:8px}
+.timer{position:sticky;top:8px;z-index:5;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.timer .t{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700;min-width:5.5ch}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.cheat{columns:2;column-gap:22px;font-size:.9rem}
+.cheat div{break-inside:avoid;margin-bottom:12px}
+.cheat h4{margin:0 0 4px;color:var(--acc)}
+@media(max-width:620px){.cheat{columns:1}}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.sum{font-weight:700;border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+footer{text-align:center;color:var(--mute);font-size:.82rem;margin-top:24px}
+@media print{.timer,button,.ans{display:none}details{border:0}details>div{display:block}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="kicker">BME · Introduction to Mechanical Engineering</div>
+  <h1>Midterm 1: the whole thing, explained simply</h1>
+  <div>Rebuilt from Practices 1–6 and the 2023, 2024 and 2025 midterms. Every number was recalculated.</div>
+  <div class="chips">
+    <span class="chip">⏱ 80 minutes</span><span class="chip">📝 4 problems × 10 pts</span>
+    <span class="chip">🧮 calculator, pen, ruler</span><span class="chip">🔁 same 5 problem types every year</span>
+  </div>
+</header>
+
+<nav class="toc"><b>Contents</b>
+<ol>
+<li><a href="#essence">What the exam really is</a></li>
+<li><a href="#units">Units: where points die</a></li>
+<li><a href="#basics">Forces, rotation, power: the 3 ideas</a></li>
+<li><a href="#t1">Type 1: pulling at an angle</a></li>
+<li><a href="#t2">Type 2: springs</a></li>
+<li><a href="#t3">Type 3: pulleys</a></li>
+<li><a href="#t4">Type 4: friction &amp; belt drives</a></li>
+<li><a href="#t5">Type 5: load factor &amp; mean efficiency</a></li>
+<li><a href="#past">Past papers 2023–2025, answers</a></li>
+<li><a href="#mockA">Mock exam A (timed)</a></li>
+<li><a href="#mockB">Mock exam B (timed)</a></li>
+<li><a href="#cheat">One-page cheat sheet</a></li>
+</ol></nav>
+
+<!-- 1 -->
+<section id="essence">
+<h2><span class="n">1</span>What the exam really is</h2>
+<p><b>The big secret:</b> the midterm is the same paper every year with new numbers and a new picture. There are only five problem types, and every year four of them show up:</p>
+<table>
+<tr><th>Slot</th><th>Type</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>Problem 1</td><td>Pull/push a body at an angle → force F, power P</td><td>cart, force down 30°</td><td>crate, force up 30°, μ</td><td>mine cart, up 20°</td></tr>
+<tr><td>Problem 2</td><td>Spring → k, lengths, energy, work</td><td>mass on spring</td><td>wagon buffer (preload)</td><td>valve spring</td></tr>
+<tr><td>Problems 3–4</td><td>two of: pulleys · friction drive · efficiency table</td><td>friction drive + 2+2 pulley</td><td>2+2 pulley + boiler table</td><td>pulley with axle friction + crane table</td></tr>
+</table>
+<p>So you don't need to "understand all of mechanical engineering". You need to recognise five patterns and run each one like a recipe in about 15 minutes.</p>
+
+<h3>How the points are given</h3>
+<p>You get points for <b>steps</b>, not only for the final number. Problem 1 in 2025 was marked roughly like this: <b>drawing 2 pts</b>, <b>equations 2 pts</b>, <b>F 3 pts</b>, <b>P 3 pts</b>. That means:</p>
+<ul>
+<li>Always draw the free-body diagram, even if it's ugly. Those are free points.</li>
+<li>Write the formula <b>with letters first</b>, then plug numbers in. If your arithmetic goes wrong at the end, the formula still scores.</li>
+<li>Write units on every answer. "52" is not an answer, "52 N" is.</li>
+</ul>
+
+<h3>Time plan</h3>
+<table>
+<tr><th>Minutes</th><th>What you do</th></tr>
+<tr><td>0–3</td><td>Read all 4 problems. Put calculator in <b>DEG</b> (check: cos 60 = 0.5). Start with the type you're fastest at.</td></tr>
+<tr><td>3–73</td><td>~17 minutes per problem. Stuck for 5 minutes? Write the formulas you know, move on, come back later.</td></tr>
+<tr><td>73–80</td><td>Sanity check: units, D vs D/2, minutes vs hours, "input &gt; output".</td></tr>
+</table>
+<div class="box tip"><b>How to use this page</b>Read a type → solve the past paper on paper yourself → only then open the solution → do Mock A with the timer → do Mock B the next day → read the cheat sheet right before the exam.</div>
+</section>
+
+<!-- 2 -->
+<section id="units">
+<h2><span class="n">2</span>Units: where points die</h2>
+<p>Half the lost points on this exam are not physics, they're units. Rule: <b>convert everything to SI before you plug in</b> (m, s, kg, N, W). Convert the answer back to what the question asks for (mm, kW, RPM, kWh) at the very end.</p>
+<table>
+<tr><th>Given</th><th>Do this</th><th>Examples from exams</th></tr>
+<tr><td>km/h → m/s</td><td>÷ 3.6</td><td>1.8 km/h = 0.5 m/s · 4 km/h = 1.111 m/s · 72 km/h = 20 m/s</td></tr>
+<tr><td>m/min → m/s</td><td>÷ 60</td><td>30 m/min = 0.5 m/s · 9 m/min = 0.15 m/s</td></tr>
+<tr><td>mm/s, cm/s → m/s</td><td>÷ 1000, ÷ 100</td><td>96.2 mm/s = 0.0962 m/s · 12 cm/s = 0.12 m/s</td></tr>
+<tr><td>t, Mg → kg</td><td>× 1000</td><td>5.3 t = 5300 kg · 6 Mg = 6000 kg</td></tr>
+<tr><td>kN, MN → N</td><td>× 10³, × 10⁶</td><td>10 MN = 10 000 000 N</td></tr>
+<tr><td>RPM → 1/s</td><td>÷ 60</td><td>100 RPM = 1.667 1/s</td></tr>
+<tr><td>n → ω</td><td>ω = 2π·n (n in 1/s)</td><td>100 RPM → ω = 10.47 rad/s</td></tr>
+<tr><td>min → h</td><td>÷ 60</td><td>15 min = 0.25 h · 6 min = 0.1 h · 12 min = 0.2 h</td></tr>
+<tr><td>kWh → J</td><td>× 3.6·10⁶</td><td>1 kWh = 3.6 MJ</td></tr>
+<tr><td>slope % → angle</td><td>α = arctan(%/100)</td><td>8 % → 4.57° · 4 % → 2.29°</td></tr>
+</table>
+<div class="box trap"><b>Trap</b><b style="display:inline;text-transform:none;letter-spacing:0">Mg</b> means <b>megagram</b> = 1 tonne = 1000 kg. It is <i>not</i> m times g. "m = 6 Mg" means 6000 kg.</div>
+<div class="box tip"><b>Shortcut for springs</b>N/mm × mm = N·mm = mJ (divide by 1000 to get J). kN × mm = J exactly. So you can stay in millimetres for spring energy.</div>
+<p>Always use <b>g = 9.81 m/s²</b>.</p>
+</section>
+
+<!-- 3 -->
+<section id="basics">
+<h2><span class="n">3</span>Forces, rotation, power: the 3 ideas</h2>
+<h3>Idea 1. Constant speed = nothing is accelerating = all forces cancel</h3>
+<div class="f">ΣF<sub>x</sub> = 0 &nbsp;&nbsp; ΣF<sub>y</sub> = 0 &nbsp;&nbsp; ΣM = 0 <small>(when v = const or ω = const)</small></div>
+<p class="say">In words: if something moves steadily, every push is cancelled by an equal pull. Almost every problem on this midterm is "write these zeros carefully".</p>
+<div class="box life"><b>Everyday picture</b>A car on cruise control at 100 km/h: the engine force exactly equals air drag + rolling resistance. If it were bigger, the car would speed up.</div>
+
+<h3>Splitting a force at an angle</h3>
+<div class="f">F<sub>x</sub> = F·cos α &nbsp;&nbsp;&nbsp; F<sub>y</sub> = F·sin α <small>(α measured from the x axis)</small></div>
+<p class="say">A force at an angle does two jobs: a bit pulls forward (cos part), a bit lifts up (sin part). Like pulling a suitcase by its handle: you drag it <i>and</i> lift it a little.</p>
+<p>Useful values: cos 20° = 0.940, sin 20° = 0.342, cos 30° = 0.866, sin 30° = 0.5.</p>
+
+<h3>Friction and rolling resistance: same maths</h3>
+<div class="f">F<sub>f</sub> = μ·N &nbsp;&nbsp;&nbsp; F<sub>rr</sub> = C<sub>rr</sub>·N <small>(both point against the motion)</small></div>
+<p class="say">N is how hard the floor pushes back up. Both resistances are "coefficient × N". See μ → write μN. See C<sub>rr</sub> → write C<sub>rr</sub>N.</p>
+<div class="box trap"><b>Trap #1 of the whole exam</b>Friction comes from <b>N, not from mg</b>. If a force acts at an angle, N ≠ mg. Pulling up unloads the floor (N smaller); pushing down presses into the floor (N bigger).</div>
+
+<h3>Idea 2. Rotation is the same as straight motion with other letters</h3>
+<table>
+<tr><th>Straight line</th><th>Rotation</th></tr>
+<tr><td>speed v [m/s]</td><td>angular speed ω [rad/s]</td></tr>
+<tr><td>force F [N]</td><td>torque (moment) M [N·m]</td></tr>
+<tr><td>W = F·s</td><td>W = M·φ</td></tr>
+<tr><td>P = F·v</td><td>P = M·ω</td></tr>
+</table>
+<div class="f">v = ω·D/2 = π·D·n &nbsp;&nbsp; ω = 2π·n &nbsp;&nbsp; n<sub>RPM</sub> = 60·ω/(2π) &nbsp;&nbsp; M = F·D/2</div>
+<p class="say">n = how many turns per second (or minute). ω = radians per second. One turn = 2π radians. In one turn a point on the rim travels the circumference πD.</p>
+<div class="box trap"><b>Trap</b>Exams give the <b>diameter D</b>. Torque and v = ωR need the <b>radius D/2</b>. Divide by 2!</div>
+
+<h3>Idea 3. Work, power, efficiency</h3>
+<div class="f">W = F·s [J] &nbsp;&nbsp; P = W/t = F·v [W] &nbsp;&nbsp; η = P<sub>useful</sub>/P<sub>in</sub> &nbsp;&nbsp; P<sub>in</sub> = P<sub>useful</sub> + P<sub>loss</sub></div>
+<p class="say">Power = how fast work gets done. Efficiency = what fraction of what you pay in comes out as useful.</p>
+<div class="box life"><b>Everyday picture</b>Phone charger: 20 W from the wall, 17 W into the battery, 3 W warms the charger. η = 17/20 = 85 %.</div>
+<p>Machines in a chain (motor → belt → crusher): total η = η₁·η₂·η₃. Looking for the input? <b>Divide</b> by η at each step. Input is always bigger than output; if yours is smaller, you multiplied.</p>
+</section>
+
+<!-- 4 -->
+<section id="t1">
+<h2><span class="n">4</span>Type 1: pulling a body at an angle</h2>
+<p><b>Shows up:</b> 3 years out of 3, always Problem 1, 10 pts. A cart / crate / mine car moves horizontally at <b>constant speed</b>. Someone pulls it at angle α, either slightly <b>up</b> or slightly <b>down</b>. There's C<sub>rr</sub> or μ. Find: drawing, equations, F, P.</p>
+
+<div class="grid2">
+<svg viewBox="0 0 350 210" aria-label="Free body diagram, force up">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+ <line x1="10" y1="170" x2="310" y2="170" stroke="#999" stroke-width="2"/>
+ <rect x="110" y="100" width="100" height="60" rx="6" fill="#eef3fc" stroke="#2f6fdd"/>
+ <circle cx="130" cy="164" r="7" fill="#fff" stroke="#555"/><circle cx="190" cy="164" r="7" fill="#fff" stroke="#555"/>
+ <g color="#1f2430"><line x1="160" y1="130" x2="160" y2="200" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/></g>
+ <text x="166" y="200" font-size="13">G = mg</text>
+ <g color="#1f9d55"><line x1="160" y1="170" x2="160" y2="112" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/></g>
+ <text x="138" y="96" font-size="13" fill="#1f9d55">N</text>
+ <g color="#d64545"><line x1="210" y1="130" x2="290" y2="84" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/></g>
+ <text x="282" y="76" font-size="14" fill="#d64545">F</text>
+ <line x1="210" y1="130" x2="290" y2="130" stroke="#d64545" stroke-dasharray="4 3"/><text x="258" y="146" font-size="12" fill="#d64545">F cos α</text>
+ <line x1="290" y1="130" x2="290" y2="84" stroke="#d64545" stroke-dasharray="4 3"/><text x="294" y="112" font-size="12" fill="#d64545">F sin α</text>
+ <text x="230" y="126" font-size="12">α</text>
+ <g color="#e07a2e"><line x1="110" y1="166" x2="50" y2="166" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/></g>
+ <text x="40" y="158" font-size="13" fill="#e07a2e">F<tspan font-size="9" dy="3">rr</tspan></text>
+ <text x="20" y="40" font-size="12" fill="#5d6475">v = const →</text>
+ <text x="20" y="22" font-size="13" font-weight="700">Force UP (2024, 2025)</text>
+</svg>
+<div>
+<h3 style="margin-top:0">The drawing (2 free points)</h3>
+<ul>
+<li><b>G = mg</b> straight down from the centre</li>
+<li><b>N</b> up from the ground</li>
+<li><b>F</b> at angle α, plus dashed parts F cos α and F sin α</li>
+<li><b>F<sub>rr</sub></b> (or F<sub>f</sub>) backwards at the wheel contact</li>
+<li>Axes x → and y ↑, arrow "v = const"</li>
+</ul>
+</div>
+</div>
+
+<h3>The equations (2 points)</h3>
+<table>
+<tr><th>Force UP</th><th>Force DOWN</th></tr>
+<tr><td>x: F cos α − F<sub>rr</sub> = 0<br>y: N + F sin α − G = 0<br>F<sub>rr</sub> = C<sub>rr</sub>·N</td>
+<td>x: F cos α − F<sub>rr</sub> = 0<br>y: N − F sin α − G = 0<br>F<sub>rr</sub> = C<sub>rr</sub>·N</td></tr>
+</table>
+
+<h3>Solving for F (write these 3 lines on the exam)</h3>
+<p>Force up: from y, N = mg − F sin α. Put it into x: F cos α = C<sub>rr</sub>(mg − F sin α). Move every F to the left: F(cos α + C<sub>rr</sub> sin α) = C<sub>rr</sub>·mg. Divide:</p>
+<div class="f">F<sub>up</sub> = C<sub>rr</sub>·m·g / (cos α + C<sub>rr</sub>·sin α)</div>
+<div class="f">F<sub>down</sub> = C<sub>rr</sub>·m·g / (cos α − C<sub>rr</sub>·sin α)</div>
+<p class="say">Memory hook: pulling <b>up</b> lifts weight off the wheels → easier → <b>plus</b> in the bottom (bigger bottom, smaller F). Pushing <b>down</b> presses the cart into the floor → harder → <b>minus</b>. With friction, write μ instead of C<sub>rr</sub>.</p>
+
+<h3>Power (3 points)</h3>
+<div class="f">P = F<sub>x</sub>·v = F·cos α·v <small>(v in m/s!)</small></div>
+<p class="say">Only the forward part of the force does work. The vertical part doesn't, because the cart doesn't fly.</p>
+<div class="box trap"><b>Trap</b>Writing P = F·v without cos α loses points. Forgetting km/h → m/s loses points too.</div>
+
+<details><summary>Worked example: 2025 Problem 1 (try it first!)</summary><div>
+<p>Mine cart, m = 500 kg, C<sub>rr</sub> = 0.01, v = 1.8 km/h = const, force up at α = 20°.</p>
+<p>1. G = 500·9.81 = 4905 N. v = 1.8/3.6 = 0.5 m/s.<br>
+2. Bottom: cos 20° + 0.01·sin 20° = 0.9397 + 0.0034 = 0.9431.<br>
+3. F = 0.01·4905 / 0.9431 = <b>52.0 N</b>.<br>
+4. P = 52.0·0.9397·0.5 = <b>24.4 W</b>.</p>
+<p>Sanity: 52 N is like lifting a 5 kg bag. To roll half a tonne on rails with C<sub>rr</sub> = 0.01 — believable.</p>
+</div></details>
+
+<h3>Variant: slope (in practices, not yet on a midterm)</h3>
+<p>On a slope of angle α the weight splits into G sin α (pulls you back down the hill) and G cos α (presses into the hill). Pulling along the slope: F = mg(sin α + C<sub>rr</sub> cos α). Slope given in %: α = arctan(%/100).</p>
+</section>
+
+<!-- 5 -->
+<section id="t2">
+<h2><span class="n">5</span>Type 2: springs</h2>
+<p><b>Shows up:</b> 3 out of 3, Problem 2. Three formulas solve everything. The only real difficulty is knowing <b>which length is which</b>.</p>
+<div class="f">F = k·x &nbsp;&nbsp; x = L₀ − L &nbsp;&nbsp; E = ½·k·x² = ½·F·x &nbsp;&nbsp; W₁₂ = E₂ − E₁ = (F₁+F₂)/2 · (x₂ − x₁)</div>
+<ul>
+<li><b>x is the compression</b>, how much shorter than the free length L₀. Not the length itself! L = 120 mm with L₀ = 160 mm means x = 40 mm.</li>
+<li><b>k</b> (stiffness) = how many newtons per millimetre of squeezing. From any known pair: k = F/x, or from changes k = ΔF/Δx.</li>
+<li><b>Energy</b> = area of the triangle under the F–x line. <b>Work from state 1 to 2</b> = the trapezoid between x₁ and x₂.</li>
+</ul>
+<div class="box life"><b>Everyday picture</b>A mattress: the first centimetre is easy, the next is harder, because the force grows with how far it's already squeezed. That's why energy is ½kx² and not kx²: you average the force from zero up to kx.</div>
+
+<svg viewBox="0 0 340 190" aria-label="Spring F-x graph">
+ <line x1="40" y1="160" x2="320" y2="160" stroke="#555"/><line x1="40" y1="160" x2="40" y2="15" stroke="#555"/>
+ <text x="300" y="178" font-size="12">x</text><text x="18" y="22" font-size="12">F</text>
+ <polygon points="40,160 130,160 130,112" fill="#dbe7fb"/>
+ <polygon points="130,160 250,160 250,48 130,112" fill="#fbe3cf"/>
+ <line x1="40" y1="160" x2="290" y2="27" stroke="#2f6fdd" stroke-width="2.5"/>
+ <text x="70" y="152" font-size="12">E₁</text><text x="180" y="140" font-size="13" fill="#b4561a">W₁₂</text>
+ <text x="122" y="176" font-size="11">x₁</text><text x="242" y="176" font-size="11">x₂</text>
+ <line x1="40" y1="112" x2="130" y2="112" stroke="#999" stroke-dasharray="3 3"/><text x="8" y="116" font-size="11">F₁</text>
+ <line x1="40" y1="48" x2="250" y2="48" stroke="#999" stroke-dasharray="3 3"/><text x="8" y="52" font-size="11">F₂</text>
+</svg>
+
+<h3>Three flavours that appeared</h3>
+<table>
+<tr><th>Year</th><th>Story</th><th>Recipe</th></tr>
+<tr><td>2025</td><td>Valve spring, four lengths L₀ &gt; L₁ &gt; L₂ &gt; L₃</td><td>k = F<sub>max</sub>/(L₀−L₃) → x₁ = F₁/k → L₁ = L₀−x₁ → x₂ = L₀−L₂ → F₂ = kx₂ → E's → W = E₂−E₁</td></tr>
+<tr><td>2024</td><td>Wagon buffer with preload F<sub>p</sub>, braking to F<sub>b</sub></td><td>x<sub>p</sub> = F<sub>p</sub>/k, x<sub>b</sub> = F<sub>b</sub>/k, Δx = x<sub>b</sub>−x<sub>p</sub>, W = (F<sub>p</sub>+F<sub>b</sub>)/2·Δx, draw the straight line through 0</td></tr>
+<tr><td>2023</td><td>Mass sitting on spring, then extra work added</td><td>F₁ = m₁g → k = F₁/x₁ → E₁ = ½F₁x₁ → E₂ = E₁+W → x₂ = √(2E₂/k) → m₂ = kx₂/g</td></tr>
+</table>
+<p class="say">"Preload" just means the spring is installed already squeezed, like a pen spring: even when the pen is "off", the spring is pushing.</p>
+<div class="box trap"><b>Trap</b>In x = √(2E/k), use k in <b>N/m</b> (6.685 N/mm = 6685 N/m) and E in J. Then x comes out in metres. Mix mm and m and you're off by a factor of 30.</div>
+
+<details><summary>Worked example: 2025 Problem 2, valve spring</summary><div>
+<p>L₀ = 160 mm, F<sub>max</sub> = 240 N at L₃ = 80 mm, closed needs F₁ = 120 N, open L₂ = 90 mm.</p>
+<p>k = 240/(160−80) = <b>3 N/mm</b><br>x₁ = 120/3 = 40 mm → L₁ = 160−40 = <b>120 mm</b><br>x₂ = 160−90 = 70 mm → F₂ = 3·70 = <b>210 N</b><br>
+E₁ = ½·3·40² = 2400 N·mm = <b>2.4 J</b> · E₂ = ½·3·70² = <b>7.35 J</b><br>W₁₂ = 7.35 − 2.4 = <b>4.95 J</b>. Check with the trapezoid: (120+210)/2·30 = 4950 N·mm ✓</p>
+</div></details>
+<details><summary>Worked example: 2024 Problem 2, buffer</summary><div>
+<p>F<sub>p</sub> = 60 kN, k = 3 kN/mm, F<sub>b</sub> = 300 kN.</p>
+<p>x<sub>p</sub> = 20 mm, x<sub>b</sub> = 100 mm, <b>Δx = 80 mm</b>. W = (60+300)/2·80 = 14 400 kN·mm = <b>14.4 kJ</b>. E<sub>p</sub> = ½·60·20 = 600 J = <b>0.6 kJ</b>, E<sub>b</sub> = ½·300·100 = <b>15 kJ</b>. Check: 15 − 0.6 = 14.4 ✓</p>
+</div></details>
+</section>
+
+<!-- 6 -->
+<section id="t3">
+<h2><span class="n">6</span>Type 3: pulleys</h2>
+<p><b>Shows up:</b> 3 out of 3. One idea: <b>what you win in force, you lose in rope speed</b>. Power can't be cheated.</p>
+<div class="box life"><b>Everyday picture</b>Lowest gear on a bike: pedalling is easy, but you spin like crazy and go slowly. Same power, different force/speed mix.</div>
+<h3>Count the ropes: z</h3>
+<p>Cut all ropes just above the <b>moving</b> block. Count the ropes you cut that hold the moving block = <b>z</b>. One moving pulley → z = 2. Two moving pulleys ("2+2") → z = 4. The free end you pull on doesn't count if it goes over a fixed pulley.</p>
+<svg viewBox="0 0 340 200" aria-label="Pulley rope count">
+ <rect x="20" y="10" width="300" height="10" fill="#bbb"/>
+ <circle cx="90" cy="40" r="16" fill="#fff" stroke="#555"/><line x1="90" y1="20" x2="90" y2="40" stroke="#555"/>
+ <line x1="74" y1="40" x2="74" y2="130" stroke="#2f6fdd" stroke-width="2"/><line x1="106" y1="40" x2="106" y2="185" stroke="#2f6fdd" stroke-width="2"/>
+ <circle cx="60" cy="130" r="14" fill="#fff" stroke="#555"/>
+ <line x1="46" y1="20" x2="46" y2="130" stroke="#2f6fdd" stroke-width="2"/>
+ <rect x="48" y="150" width="24" height="22" fill="#fbe3cf" stroke="#e07a2e"/><line x1="60" y1="144" x2="60" y2="150" stroke="#555"/>
+ <text x="52" y="166" font-size="11">G</text>
+ <line x1="30" y1="105" x2="85" y2="105" stroke="#d64545" stroke-width="2" stroke-dasharray="5 3"/>
+ <text x="20" y="196" font-size="12">z = 2 → F = G/2</text><text x="110" y="185" font-size="12">F</text>
+ <circle cx="230" cy="36" r="14" fill="#fff" stroke="#555"/><circle cx="270" cy="36" r="14" fill="#fff" stroke="#555"/>
+ <rect x="215" y="118" width="70" height="20" rx="4" fill="#fff" stroke="#555"/>
+ <line x1="218" y1="20" x2="218" y2="118" stroke="#2f6fdd" stroke-width="2"/><line x1="244" y1="36" x2="244" y2="118" stroke="#2f6fdd" stroke-width="2"/>
+ <line x1="256" y1="36" x2="256" y2="118" stroke="#2f6fdd" stroke-width="2"/><line x1="282" y1="36" x2="282" y2="118" stroke="#2f6fdd" stroke-width="2"/>
+ <line x1="284" y1="36" x2="310" y2="180" stroke="#2f6fdd" stroke-width="2"/>
+ <rect x="238" y="148" width="24" height="22" fill="#fbe3cf" stroke="#e07a2e"/><line x1="250" y1="138" x2="250" y2="148" stroke="#555"/>
+ <line x1="205" y1="95" x2="290" y2="95" stroke="#d64545" stroke-width="2" stroke-dasharray="5 3"/>
+ <text x="200" y="196" font-size="12">z = 4 → F = G/4</text><text x="312" y="178" font-size="12">F</text>
+</svg>
+<div class="f">F = G/z &nbsp;&nbsp; v<sub>rope</sub> = z·v<sub>load</sub> &nbsp;&nbsp; P = G·v<sub>load</sub> = F·v<sub>rope</sub></div>
+<p>If a motor drum (diameter D) winds the rope:</p>
+<div class="f">M = F·D/2 &nbsp;&nbsp; n = v<sub>rope</sub>/(π·D) [1/s] &nbsp;&nbsp; or ω = P/M</div>
+<p>A fixed pulley only turns the rope around (F = G), but its axle holds <b>both</b> rope branches: load on axle = 2G.</p>
+
+<details><summary>Worked example: 2024 Problem 3, 2+2 pulley</summary><div>
+<p>m = 5.3 t, v<sub>load</sub> = 96.2 mm/s, D = 100 mm, no losses (d = 50 mm is a distractor).</p>
+<p>G = 5300·9.81 = 51 993 N → R = G/4 = <b>13.0 kN</b><br>P = 51 993·0.0962 = <b>5.0 kW</b><br>M = 13 000·0.05 = <b>650 N·m</b><br>
+v<sub>rope</sub> = 4·0.0962 = 0.385 m/s → n = 0.385/(π·0.1) = 1.225 1/s = <b>73.5 RPM</b>. Check: ω = P/M = 7.69 rad/s → 73.5 RPM ✓</p>
+</div></details>
+
+<h3>Pulley with friction in the axle (2025)</h3>
+<p>The moving pulley has a rusty axle. Friction F<sub>f</sub> = μ·G acts on the shaft radius d/2 and fights rotation. So the two rope branches are no longer equal: the branch going to the person pulling (R₂) must also beat the friction.</p>
+<div class="f">y: R₁ + R₂ − G = 0 &nbsp;&nbsp; M: (D/2)(R₁ − R₂) + (d/2)·μG = 0</div>
+<div class="f">R₁ = G·(D − μd)/(2D) &nbsp;&nbsp; R₂ = G·(D + μd)/(2D) = F</div>
+<div class="box trap"><b>Trap</b>With friction, power = <b>F·v<sub>rope</sub></b>, not G·v<sub>load</sub>. The difference is what friction eats. The official solution literally says "NOT G·v, η ≠ 1 due to friction".</div>
+<details><summary>Worked example: 2025 Problem 3</summary><div>
+<p>m = 150 kg, μ = 0.3, D = 100 mm, d = 20 mm, v<sub>rope</sub> = 1 m/s.</p>
+<p>G = 1471.5 N. R₁ = 1471.5·(100−6)/200 = 691.6 N. F = R₂ = 1471.5 − 691.6 = <b>779.9 N</b>.<br>v<sub>lift</sub> = 1/2 = <b>0.5 m/s</b>. P = 779.9·1 = <b>779.9 W</b> (without friction it would be 735.8 W, η = 94 %).</p>
+</div></details>
+</section>
+
+<!-- 7 -->
+<section id="t4">
+<h2><span class="n">7</span>Type 4: friction drive and belt drive</h2>
+<p><b>Shows up:</b> 2023. Two wheels: the driver (1) turns the driven (2), either by pressing against it (friction drive) or through a belt. Ideally the rims move at the same speed. In reality a little bit slips: that's <b>slip s</b>.</p>
+<div class="box life"><b>Everyday picture</b>Car tyres on ice: the wheel spins, the car moves a bit slower than the wheel suggests. That lost fraction is slip.</div>
+<div class="f">v = π·d·n &nbsp;&nbsp; s = (v₁ − v₂)/v₁ &nbsp;&nbsp; n₂ = n₁·(d₁/d₂)·(1 − s)</div>
+<div class="f">M₂ = M₁·D₂/D₁ &nbsp;&nbsp; η = 1 − s &nbsp;&nbsp; P₂ = (1 − s)·P₁ &nbsp;&nbsp; F<sub>clamp</sub> = P/(μ·v₁)</div>
+<ul>
+<li><b>Why M₂ = M₁·D₂/D₁:</b> the same friction force acts on both rims: F = M₁/(D₁/2) = M₂/(D₂/2). Bigger wheel, bigger lever, bigger torque. Slip does <i>not</i> change torque, only speed.</li>
+<li><b>Why η = 1 − s:</b> the force is fully passed on, the speed loses fraction s. Power = force × speed, so you lose exactly s.</li>
+<li><b>Clamping force:</b> friction must carry the rim force: μ·F<sub>clamp</sub> = F<sub>rim</sub> = P/v₁. Less grip (smaller μ) → press harder.</li>
+</ul>
+<details><summary>Worked example: 2023 Problem 3</summary><div>
+<p>D₁ = 20 mm, D₂ = 35 mm, n₁ = 100 RPM, M₁ = 12.3 N·m, s = 5 %.</p>
+<p>M₂ = 12.3·35/20 = <b>21.53 N·m</b><br>n₂ = 100·(20/35)·0.95 = <b>54.29 RPM</b><br>
+P₁ = 2π·(100/60)·12.3 = <b>128.8 W</b> · P₂ = 2π·(54.29/60)·21.53 = <b>122.4 W</b><br>η = 122.4/128.8 = <b>95 %</b> = 1 − s ✓</p>
+</div></details>
+</section>
+
+<!-- 8 -->
+<section id="t5">
+<h2><span class="n">8</span>Type 5: load factor and mean efficiency (the table problem)</h2>
+<p><b>Shows up:</b> 2024 and 2025. Looks scary, is just filling a table with 5 formulas.</p>
+<div class="f">x = P<sub>u</sub>/P<sub>n</sub> &nbsp;&nbsp; P<sub>loss</sub> = P<sub>c</sub> + P<sub>v1</sub>·x² &nbsp;&nbsp; P<sub>in</sub> = P<sub>u</sub> + P<sub>loss</sub> &nbsp;&nbsp; W = P·T</div>
+<div class="f">x̄ = ΣW<sub>u</sub> / (P<sub>n</sub>·ΣT) &nbsp;&nbsp; η̄ = ΣW<sub>u</sub> / ΣW<sub>in</sub> &nbsp;&nbsp; x<sub>opt</sub> = √(P<sub>c</sub>/P<sub>v1</sub>)</div>
+<ul>
+<li><b>x (load factor)</b> = how much of its rated power the machine is giving. x = 0.9 means 90 %. x = 0 means idling.</li>
+<li><b>P<sub>c</sub> (constant losses)</b> are paid always, even idling: bearing friction, fan, heating the iron.</li>
+<li><b>P<sub>v1</sub>·x² (variable losses)</b> grow with load: more current, and wire heating goes with current squared.</li>
+<li><b>Best efficiency</b> is where constant = variable losses: P<sub>c</sub> = P<sub>v1</sub>x² → x<sub>opt</sub> = √(P<sub>c</sub>/P<sub>v1</sub>).</li>
+</ul>
+<div class="box life"><b>Everyday picture</b>A car stuck at a red light burns fuel and goes nowhere: η = 0 (that's the x = 0 interval). Flooring it uphill wastes a lot as heat. Best fuel economy is somewhere in the middle.</div>
+<div class="box trap"><b>Trap: averaging percentages</b>2024: (75 + 69.6 + 0 + 85.7)/4 = 57.6 % is <b>wrong</b>. Correct: 176/223.5 = 78.75 %. The intervals have different length and power, so you average the <b>energies</b>, not the percentages.</div>
+<div class="box trap"><b>Trap: minutes</b>Durations in minutes → convert to <b>hours</b> so energy comes out in kWh. 15 min = 0.25 h.</div>
+<details><summary>Worked example: 2025 Problem 4, crane</summary><div>
+<p>P<sub>n</sub> = 10 kW, P<sub>c</sub> = 0.8 kW, P<sub>v1</sub> = 1 kW. Intervals: 15 min at x = 0.9 · 6 min at x = 0 · 12 min at x = 0.2.</p>
+<table><tr><th>#</th><th>T</th><th>x</th><th>P<sub>u</sub></th><th>P<sub>loss</sub></th><th>P<sub>in</sub></th><th>η</th><th>W<sub>u</sub></th></tr>
+<tr><td>1</td><td>0.25 h</td><td>0.9</td><td>9 kW</td><td>1.61 kW</td><td>10.61 kW</td><td>84.8 %</td><td>2.25 kWh</td></tr>
+<tr><td>2</td><td>0.1 h</td><td>0</td><td>0</td><td>0.8 kW</td><td>0.8 kW</td><td>0 %</td><td>0</td></tr>
+<tr><td>3</td><td>0.2 h</td><td>0.2</td><td>2 kW</td><td>0.84 kW</td><td>2.84 kW</td><td>70.4 %</td><td>0.4 kWh</td></tr></table>
+<p>ΣW<sub>u</sub> = <b>2.65 kWh</b>. x̄ = 2.65/(10·0.55) = <b>0.482</b>. Best interval = <b>1</b>, because x = 0.9 is right next to x<sub>opt</sub> = √0.8 = 0.894.</p>
+</div></details>
+</section>
+
+<!-- 9 -->
+<section id="past">
+<h2><span class="n">9</span>Past papers 2023–2025: answers only</h2>
+<p>Solve on paper with a timer (20 min each), then compare here. Full solutions for the most typical ones are in the sections above.</p>
+<table>
+<tr><th>Paper</th><th>Problem</th><th>Answers</th></tr>
+<tr><td rowspan="4">2025</td><td>1 · cart, 500 kg, C<sub>rr</sub> 0.01, up 20°, 1.8 km/h</td><td>F = 52.0 N, P = 24.4 W</td></tr>
+<tr><td>2 · valve spring</td><td>k = 3 N/mm, L₁ = 120 mm, F₂ = 210 N, E₁ = 2.4 J, E₂ = 7.35 J, W₁₂ = 4.95 J</td></tr>
+<tr><td>3 · pulley, axle friction</td><td>R₁ = 691.6 N, F = 779.9 N, v<sub>lift</sub> = 0.5 m/s, P = 779.9 W</td></tr>
+<tr><td>4 · crane table</td><td>W<sub>u</sub> = 2.65 kWh, x̄ = 0.482, best = interval 1</td></tr>
+<tr><td rowspan="4">2024</td><td>1 · crate, 100 kg, μ 0.2, up 30°, 10 m/s</td><td>F = 203.1 N, P = 1759 W</td></tr>
+<tr><td>2 · buffer</td><td>Δx = 80 mm, W = 14.4 kJ, E<sub>p</sub> = 0.6 kJ, E<sub>b</sub> = 15 kJ</td></tr>
+<tr><td>3 · 2+2 pulley, 5.3 t</td><td>R = 13 kN, P = 5.0 kW, M = 650 N·m, n = 73.5 RPM</td></tr>
+<tr><td>4 · gas boiler table</td><td>W<sub>in</sub> = 223.5 kWh, W<sub>u</sub> = 176 kWh, x̄ = 0.367, η̄ = 78.75 %</td></tr>
+<tr><td rowspan="4">2023</td><td>1 · cart, 320 kg, C<sub>rr</sub> 0.035, down 30°, 4 km/h</td><td>F = 129.5 N, P = 124.6 W</td></tr>
+<tr><td>2 · mass on spring</td><td>k = 6.685 N/mm, E₁ = 15.23 J, E₂ = 180.23 J, x₂ = 232.2 mm, m₂ = 158.2 kg</td></tr>
+<tr><td>3 · friction drive</td><td>M₂ = 21.53 N·m, n₂ = 54.29 RPM, P₁ = 128.8 W, P₂ = 122.4 W, η = 95 %</td></tr>
+<tr><td>4 · 2+2 pulley, 2.5 t, 12 cm/s, D 10 cm</td><td>F = 6131 N, P = 2943 W, M = 306.6 N·m, n = 91.7 RPM</td></tr>
+</table>
+<details><summary>2024 Problem 4, boiler table (full)</summary><div>
+<p>P<sub>nom</sub> = 20 kW. Intervals (T, x, P<sub>in</sub>): (6 h, 0.3, 8 kW), (2 h, 0.8, 23 kW), (7 h, 0, 0.5 kW), (9 h, 0.6, 14 kW).</p>
+<table><tr><th>#</th><th>P<sub>u</sub></th><th>η</th><th>W<sub>in</sub></th><th>W<sub>u</sub></th></tr>
+<tr><td>1</td><td>6 kW</td><td>75 %</td><td>48</td><td>36</td></tr><tr><td>2</td><td>16 kW</td><td>69.6 %</td><td>46</td><td>32</td></tr>
+<tr><td>3</td><td>0</td><td>0 %</td><td>3.5</td><td>0</td></tr><tr><td>4</td><td>12 kW</td><td>85.7 %</td><td>126</td><td>108</td></tr></table>
+<p>ΣW<sub>in</sub> = 223.5 kWh, ΣW<sub>u</sub> = 176 kWh. Rated energy for 24 h = 480 kWh → x̄ = 0.367. η̄ = 176/223.5 = 78.75 %.</p>
+</div></details>
+</section>
+
+<!-- 10 -->
+<section id="mockA">
+<h2><span class="n">10</span>Mock exam A</h2>
+<p>New numbers, same patterns. 80 minutes, 40 points. Solve on paper, type answers, press "Check" (2 % tolerance). Open the solution only after you tried.</p>
+<div class="timer" data-timer><span>⏱</span><span class="t">80:00</span><button data-start>Start</button><button class="ghost" data-reset>Reset</button></div>
+
+<div class="prob" data-prob>
+<h4>A1 · Pulling a sledge <span class="pts">10 pts</span></h4>
+<p>A loaded sledge, m = 250 kg, is pulled across flat snow at a constant 3.6 km/h. Friction coefficient μ = 0.15. The rope points slightly <b>upward</b>, α = 25°.<br>a) Draw the forces and components. b) Write the x and y equilibrium equations. c) Find the rope force F. d) Find the normal force N. e) Find the pulling power P.</p>
+<div class="ans">
+<label>F, N<input data-a="379.4"></label><label>N (normal), N<input data-a="2292"></label><label>P, W<input data-a="343.8"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>x: F cos α − F<sub>f</sub> = 0 · y: N + F sin α − G = 0 · F<sub>f</sub> = μN</p>
+<p>G = 250·9.81 = 2452.5 N. v = 3.6/3.6 = 1 m/s.<br>Bottom: cos 25° + 0.15·sin 25° = 0.9063 + 0.0634 = 0.9697.<br>
+F = 0.15·2452.5/0.9697 = <b>379.4 N</b><br>N = G − F sin α = 2452.5 − 379.4·0.4226 = <b>2292 N</b> (less than G, because the rope lifts a bit)<br>
+P = F cos α·v = 379.4·0.9063·1 = <b>343.8 W</b></p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>A2 · Valve spring <span class="pts">10 pts</span></h4>
+<p>Free length L₀ = 150 mm. At maximum compression L₃ = 90 mm the force is F<sub>max</sub> = 300 N. To keep the valve closed, at least F₁ = 140 N is needed (installed length L₁). With the valve open, the spring length is L₂ = 100 mm.<br>Find k, L₁, F₂, E₁, E₂, W₁₂.</p>
+<div class="ans">
+<label>k, N/mm<input data-a="5"></label><label>L₁, mm<input data-a="122"></label><label>F₂, N<input data-a="250"></label>
+<label>E₁, J<input data-a="1.96"></label><label>E₂, J<input data-a="6.25"></label><label>W₁₂, J<input data-a="4.29"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>k = F<sub>max</sub>/(L₀ − L₃) = 300/60 = <b>5 N/mm</b><br>x₁ = 140/5 = 28 mm → L₁ = 150 − 28 = <b>122 mm</b><br>x₂ = 150 − 100 = 50 mm → F₂ = 5·50 = <b>250 N</b><br>
+E₁ = ½·5·28² = 1960 N·mm = <b>1.96 J</b><br>E₂ = ½·5·50² = 6250 N·mm = <b>6.25 J</b><br>W₁₂ = 6.25 − 1.96 = <b>4.29 J</b> · check: (140+250)/2·22 = 4290 N·mm ✓</p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>A3 · 2+2 pulley hoist <span class="pts">10 pts</span></h4>
+<p>A hoist with two fixed and two moving pulleys lifts a 4 t load at 80 mm/s, no losses. The motor drum has D = 120 mm.<br>a) Rope force R. b) Power. c) Motor torque. d) Drum speed in RPM.</p>
+<div class="ans">
+<label>R, N<input data-a="9810"></label><label>P, W<input data-a="3139"></label><label>M, N·m<input data-a="588.6"></label><label>n, RPM<input data-a="50.93"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>G = 4000·9.81 = 39 240 N. z = 4.<br>R = G/4 = <b>9810 N</b><br>P = G·v = 39 240·0.08 = <b>3139 W</b><br>M = R·D/2 = 9810·0.06 = <b>588.6 N·m</b><br>
+v<sub>rope</sub> = 4·0.08 = 0.32 m/s → n = 0.32/(π·0.12) = 0.849 1/s = <b>50.9 RPM</b>. Check: ω = P/M = 5.33 rad/s → 50.9 RPM ✓</p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>A4 · Conveyor motor, load table <span class="pts">10 pts</span></h4>
+<p>Rated power P<sub>n</sub> = 15 kW, losses P<sub>loss</sub> = P<sub>c</sub> + P<sub>v1</sub>x² with P<sub>c</sub> = 1.2 kW, P<sub>v1</sub> = 1.5 kW. A shift: 20 min at x = 0.8 · 10 min at x = 0 · 30 min at x = 0.5.<br>
+a) P<sub>u</sub>, P<sub>loss</sub>, P<sub>in</sub> per interval. b) Useful energy per interval. c) Total W<sub>u</sub>, W<sub>in</sub>, mean x̄, mean η̄. d) Best interval and why.</p>
+<div class="ans">
+<label>P<sub>in,1</sub>, kW<input data-a="14.16"></label><label>P<sub>in,3</sub>, kW<input data-a="9.075"></label>
+<label>ΣW<sub>u</sub>, kWh<input data-a="7.75"></label><label>ΣW<sub>in</sub>, kWh<input data-a="9.4575"></label>
+<label>x̄<input data-a="0.5167"></label><label>η̄, %<input data-a="81.95"></label><label>best interval #<input data-a="1" data-exact></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<table><tr><th>#</th><th>T</th><th>x</th><th>P<sub>u</sub></th><th>P<sub>loss</sub></th><th>P<sub>in</sub></th><th>η</th><th>W<sub>u</sub></th><th>W<sub>in</sub></th></tr>
+<tr><td>1</td><td>1/3 h</td><td>0.8</td><td>12</td><td>1.2+1.5·0.64 = 2.16</td><td>14.16</td><td>84.7 %</td><td>4.0</td><td>4.72</td></tr>
+<tr><td>2</td><td>1/6 h</td><td>0</td><td>0</td><td>1.2</td><td>1.2</td><td>0 %</td><td>0</td><td>0.2</td></tr>
+<tr><td>3</td><td>0.5 h</td><td>0.5</td><td>7.5</td><td>1.2+1.5·0.25 = 1.575</td><td>9.075</td><td>82.6 %</td><td>3.75</td><td>4.54</td></tr></table>
+<p>(powers in kW, energies in kWh)<br>ΣW<sub>u</sub> = <b>7.75 kWh</b>, ΣW<sub>in</sub> = <b>9.46 kWh</b>, ΣT = 1 h.<br>x̄ = 7.75/(15·1) = <b>0.517</b>. η̄ = 7.75/9.4575 = <b>81.9 %</b> (not the average of 84.7, 0 and 82.6!).<br>
+x<sub>opt</sub> = √(1.2/1.5) = 0.894 → <b>interval 1</b> (x = 0.8) is closest and has the highest η.</p>
+</div></details>
+</div>
+</section>
+
+<!-- 11 -->
+<section id="mockB">
+<h2><span class="n">11</span>Mock exam B</h2>
+<p>The other three types, so together A + B cover all five. Do it on a different day from A.</p>
+<div class="timer" data-timer><span>⏱</span><span class="t">80:00</span><button data-start>Start</button><button class="ghost" data-reset>Reset</button></div>
+
+<div class="prob" data-prob>
+<h4>B1 · Pushing a trolley <span class="pts">10 pts</span></h4>
+<p>A worker pushes a two-wheel trolley, m = 180 kg, at a constant 5.4 km/h on a flat floor. C<sub>rr</sub> = 0.04. The push points slightly <b>downward</b>, α = 25°.<br>a) Draw the forces. b) Equations. c) F. d) N. e) P.</p>
+<div class="ans">
+<label>F, N<input data-a="79.42"></label><label>N (normal), N<input data-a="1799"></label><label>P, W<input data-a="107.96"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>x: F cos α − F<sub>rr</sub> = 0 · y: N − F sin α − G = 0 · F<sub>rr</sub> = C<sub>rr</sub>N</p>
+<p>G = 180·9.81 = 1765.8 N. v = 5.4/3.6 = 1.5 m/s.<br>Bottom (minus, because pushing down): cos 25° − 0.04·sin 25° = 0.9063 − 0.0169 = 0.8894.<br>
+F = 0.04·1765.8/0.8894 = <b>79.4 N</b><br>N = G + F sin α = 1765.8 + 33.6 = <b>1799 N</b> (more than G: you press it into the floor)<br>P = 79.4·0.9063·1.5 = <b>108.0 W</b></p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>B2 · Mass on a spring <span class="pts">10 pts</span></h4>
+<p>A mass m₁ = 60 kg sits on a spring and compresses it by x₁ = 50 mm. Then the mass is increased to m₂; squeezing the spring further takes W₁₂ = 200 J of work.<br>Find k (N/mm), E₁, E₂, x₂, m₂.</p>
+<div class="ans">
+<label>k, N/mm<input data-a="11.772"></label><label>E₁, J<input data-a="14.715"></label><label>E₂, J<input data-a="214.7"></label>
+<label>x₂, mm<input data-a="191.0"></label><label>m₂, kg<input data-a="229.2"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>F₁ = m₁g = 588.6 N → k = 588.6/50 = <b>11.772 N/mm</b> = 11 772 N/m<br>E₁ = ½·F₁·x₁ = ½·588.6·0.05 = <b>14.72 J</b><br>E₂ = E₁ + W₁₂ = <b>214.7 J</b><br>
+x₂ = √(2E₂/k) = √(2·214.7/11 772) = 0.191 m = <b>191.0 mm</b> (k in N/m!)<br>F₂ = k·x₂ = 11.772·191.0 = 2248 N → m₂ = 2248/9.81 = <b>229.2 kg</b></p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>B3 · Friction drive <span class="pts">10 pts</span></h4>
+<p>Driving wheel D₁ = 30 mm, driven wheel D₂ = 75 mm, n₁ = 1440 RPM, M₁ = 5 N·m, slip s = 4 %, friction coefficient between wheels μ = 0.3.<br>Find M₂, n₂, P₁, P₂, η and the clamping force F<sub>cl</sub>.</p>
+<div class="ans">
+<label>M₂, N·m<input data-a="12.5"></label><label>n₂, RPM<input data-a="552.96"></label><label>P₁, W<input data-a="754.0"></label>
+<label>P₂, W<input data-a="723.8"></label><label>η, %<input data-a="96"></label><label>F<sub>cl</sub>, N<input data-a="1111"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>M₂ = 5·75/30 = <b>12.5 N·m</b><br>n₂ = 1440·(30/75)·0.96 = <b>553.0 RPM</b><br>
+P₁ = 2π·(1440/60)·5 = <b>754.0 W</b> · P₂ = 2π·(553/60)·12.5 = <b>723.8 W</b><br>η = 723.8/754 = <b>96 %</b> = 1 − s ✓<br>
+Rim force: F = M₁/(D₁/2) = 5/0.015 = 333.3 N. Needed friction μF<sub>cl</sub> = 333.3 → F<sub>cl</sub> = 333.3/0.3 = <b>1111 N</b>.<br>(Same via P: v₁ = π·0.03·24 = 2.262 m/s, F<sub>cl</sub> = 754/(0.3·2.262) = 1111 N ✓)</p>
+</div></details>
+</div>
+
+<div class="prob" data-prob>
+<h4>B4 · Gym machine with a rusty pulley <span class="pts">10 pts</span></h4>
+<p>One moving pulley (with axle friction μ = 0.25) and one fixed pulley (frictionless) lift m = 120 kg. Pulley D = 120 mm, axle d = 24 mm. The rope end is pulled at v<sub>rope</sub> = 0.8 m/s.<br>a) Force and moment equations for the moving pulley. b) R₁ and F. c) Lifting speed. d) Pulling power and efficiency.</p>
+<div class="ans">
+<label>R₁, N<input data-a="559.2"></label><label>F, N<input data-a="618.0"></label><label>v<sub>lift</sub>, m/s<input data-a="0.4"></label>
+<label>P, W<input data-a="494.4"></label><label>η, %<input data-a="95.24"></label>
+</div>
+<button data-check>Check</button><span class="res"></span>
+<details><summary>Solution</summary><div>
+<p>y: R₁ + R₂ − G = 0 · M: (D/2)(R₁ − R₂) + (d/2)μG = 0</p>
+<p>G = 120·9.81 = 1177.2 N. μd = 0.25·24 = 6 mm.<br>R₁ = 1177.2·(120 − 6)/240 = <b>559.2 N</b><br>F = R₂ = 1177.2·(120 + 6)/240 = <b>618.0 N</b><br>
+v<sub>lift</sub> = 0.8/2 = <b>0.4 m/s</b><br>P = F·v<sub>rope</sub> = 618.0·0.8 = <b>494.4 W</b> (not G·v = 470.9 W)<br>η = 470.9/494.4 = <b>95.2 %</b></p>
+</div></details>
+</div>
+</section>
+
+<!-- 12 -->
+<section id="cheat">
+<h2><span class="n">12</span>One-page cheat sheet</h2>
+<div class="cheat">
+<div><h4>Units</h4>km/h ÷ 3.6 · m/min ÷ 60 · RPM ÷ 60 → 1/s · ω = 2πn · Mg = t = 1000 kg · 1 kWh = 3.6 MJ · N·mm = mJ · kN·mm = J · g = 9.81 · calculator in DEG</div>
+<div><h4>Equilibrium</h4>ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0 · F<sub>x</sub> = F cos α, F<sub>y</sub> = F sin α · F<sub>f</sub> = μN · F<sub>rr</sub> = C<sub>rr</sub>N</div>
+<div><h4>Type 1 · pull at angle</h4>F<sub>up</sub> = C<sub>rr</sub>mg/(cos α + C<sub>rr</sub> sin α)<br>F<sub>down</sub> = C<sub>rr</sub>mg/(cos α − C<sub>rr</sub> sin α)<br>N<sub>up</sub> = mg − F sin α · N<sub>down</sub> = mg + F sin α<br>P = F cos α · v</div>
+<div><h4>Rotation</h4>v = ωD/2 = πDn · n<sub>RPM</sub> = 60ω/2π · M = F·D/2 · P = Mω</div>
+<div><h4>Type 2 · springs</h4>F = kx · x = L₀ − L · k = F/x = ΔF/Δx · E = ½kx² = ½Fx · W₁₂ = E₂ − E₁ = (F₁+F₂)/2·(x₂−x₁) · x = √(2E/k), k in N/m</div>
+<div><h4>Type 3 · pulleys</h4>F = G/z · v<sub>rope</sub> = z·v · P = Gv = F·v<sub>rope</sub> · M = F·D/2 · n = v<sub>rope</sub>/(πD)<br>Axle friction: R₁ = G(D−μd)/2D, R₂ = F = G(D+μd)/2D, P = F·v<sub>rope</sub></div>
+<div><h4>Type 4 · friction/belt drive</h4>i = n₁/n₂ = d₂/d₁ · s = (v₁−v₂)/v₁ · n₂ = n₁(d₁/d₂)(1−s) · M₂ = M₁D₂/D₁ · η = 1−s · F<sub>cl</sub> = P/(μv₁)</div>
+<div><h4>Type 5 · load table</h4>x = P<sub>u</sub>/P<sub>n</sub> · P<sub>loss</sub> = P<sub>c</sub> + P<sub>v1</sub>x² · P<sub>in</sub> = P<sub>u</sub> + P<sub>loss</sub> · W = PT (hours!) · x̄ = ΣW<sub>u</sub>/(P<sub>n</sub>ΣT) · η̄ = ΣW<sub>u</sub>/ΣW<sub>in</sub> · x<sub>opt</sub> = √(P<sub>c</sub>/P<sub>v1</sub>)</div>
+<div><h4>Efficiency</h4>η = P<sub>u</sub>/P<sub>in</sub> · chain: η = η₁η₂η₃ · input = output ÷ η (input is bigger!)</div>
+<div><h4>10 traps</h4>
+1. N ≠ mg when force is at an angle<br>2. P = F cos α · v, not F·v<br>3. D is a diameter, use D/2<br>4. Mg = tonne, not m·g<br>5. Minutes → hours for kWh<br>6. η̄ = ΣW<sub>u</sub>/ΣW<sub>in</sub>, never average %<br>7. Input = output ÷ η<br>8. Under the root: k in N/m, E in J<br>9. Axle friction: P = F·v<sub>rope</sub><br>10. Spring x = L₀ − L, not L</div>
+</div>
+<p class="sum">In short: the midterm = 4 of 5 fixed recipes (pull at angle, spring, pulley, friction drive, load table). Draw, write letters, then numbers, then units.</p>
+</section>
+
+<footer>Built from Practices 1–6 and Midterm 1 (2023–2025), Introduction to Mechanical Engineering, BME. Mock exam numbers computed by script.</footer>
+</main>
+<script>
+document.querySelectorAll('[data-prob]').forEach(p=>{
+  const b=p.querySelector('[data-check]'),r=p.querySelector('.res');
+  b.addEventListener('click',()=>{let ok=0,n=0;
+    p.querySelectorAll('input[data-a]').forEach(i=>{const v=parseFloat(i.value.replace(',','.'));const a=parseFloat(i.dataset.a);n++;
+      i.classList.remove('good','wrong'); if(i.value.trim()==='')return;
+      const good=i.hasAttribute('data-exact')?v===a:Math.abs(v-a)<=Math.abs(a)*0.02+1e-9;
+      i.classList.add(good?'good':'wrong'); if(good)ok++;});
+    r.innerHTML=ok===n?'<span class="ok">All correct ✓</span>':`<span class="${ok?'':'bad'}">${ok} / ${n} correct</span>`;});
+});
+document.querySelectorAll('[data-timer]').forEach(t=>{
+  let left=80*60,id=null;const out=t.querySelector('.t'),s=t.querySelector('[data-start]');
+  const draw=()=>{const m=Math.floor(left/60),x=left%60;out.textContent=`${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;out.style.color=left<600?'#d64545':''};
+  s.addEventListener('click',()=>{if(id){clearInterval(id);id=null;s.textContent='Resume';return}
+    s.textContent='Pause';id=setInterval(()=>{left=Math.max(0,left-1);draw();if(!left){clearInterval(id);id=null;out.textContent='Time!'}},1000)});
+  t.querySelector('[data-reset]').addEventListener('click',()=>{clearInterval(id);id=null;left=80*60;s.textContent='Start';draw()});
+});
+</script>
+</body>
+</html>

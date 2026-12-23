@@ -142,6 +142,36 @@
     }
   },
   {
+    "slug": "midterm-1-intro-me-en",
+    "subject": "intro-me",
+    "date": "2026-12-23",
+    "lang": "en",
+    "tags": [
+      "midterm",
+      "BME",
+      "mock exam",
+      "springs",
+      "pulleys",
+      "efficiency"
+    ],
+    "file": {
+      "path": "intro-me-midterm1-en.html",
+      "name": "Intro ME Midterm 1 (EN)"
+    },
+    "text": {
+      "ru": {
+        "title": "Intro ME мидтерм 1 на английском: просто и с пробниками",
+        "excerpt": "Мидтерм 1 Introduction to Mechanical Engineering (BME) на английском: суть экзамена и как дают баллы, пять типов задач как рецепты с бытовыми аналогиями, ответы к мидтермам 2023–2025, два пробных варианта на 80 минут с таймером и проверкой ответов, читшит и 10 ловушек. Страница на английском.",
+        "body": ""
+      },
+      "en": {
+        "title": "Intro ME midterm 1, explained simply (with mock exams)",
+        "excerpt": "Introduction to Mechanical Engineering midterm 1 at BME: what the exam really is and how points are given, the five problem types as recipes with everyday analogies, answers to the 2023–2025 papers, two timed 80-minute mock exams with answer checking, a one-page cheat sheet and the 10 classic traps.",
+        "body": ""
+      }
+    }
+  },
+  {
     "slug": "med-midterm-1-en",
     "subject": "me-drawing",
     "date": "2026-12-23",
