@@ -140,5 +140,35 @@
         "body": ""
       }
     }
+  },
+  {
+    "slug": "med-midterm-1-en",
+    "subject": "me-drawing",
+    "date": "2026-12-23",
+    "lang": "en",
+    "tags": [
+      "drawing",
+      "BME",
+      "test 1",
+      "midterm",
+      "mock exam",
+      "threaded joints"
+    ],
+    "file": {
+      "path": "med-midterm-1-en.html",
+      "name": "Drawing Test 1 (EN)"
+    },
+    "text": {
+      "ru": {
+        "title": "Черчение, тест 1 на английском: просто и с пробниками",
+        "excerpt": "Тест 1 по Mechanical Engineering Drawing (BME) на английском: суть теста и как дают баллы, метод для каждого из 5 заданий с разобранным примером, два пробных теста на 60 минут с таймером и самопроверкой баллов, квиз на 14 вопросов, шпаргалка и словарь EN→RU. Чертежи построены по 3D-моделям. Страница на английском.",
+        "body": ""
+      },
+      "en": {
+        "title": "Drawing test 1, explained simply (with mock tests)",
+        "excerpt": "Mechanical Engineering Drawing test 1 at BME: what the test really checks and how points are given, a method and a worked example for each of the five exercises, two timed 60-minute mock tests with self-marking, a 14-question quiz, a cheat sheet and an EN→RU word list. All drawings generated from 3D models.",
+        "body": ""
+      }
+    }
   }
 ]
