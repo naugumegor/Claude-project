@@ -120,6 +120,7 @@ type BundledDoc = {
   subject: string;
   date: string;
   tags: string[];
+  lang?: "ru" | "en";
   file: { path: string; name: string };
   text: Partial<Record<"ru" | "en", { title: string; excerpt: string; body: string }>>;
 };
@@ -151,7 +152,7 @@ async function seedDocs(db: PgDatabase<PgQueryResultHKT, typeof schema, any>) {
         .values({
           slug: doc.slug,
           type: "doc",
-          lang: doc.text.ru ? "ru" : "en",
+          lang: doc.lang ?? (doc.text.ru ? "ru" : "en"),
           subjectId,
           status: "published",
           createdAt: date,
